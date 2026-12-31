@@ -11,6 +11,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const sections = Array.from(document.querySelectorAll("main section[id]"));
   const themeToggle = document.getElementById("theme-toggle");
   const contactForm = document.getElementById("contact-form");
+  const profilePhoto = document.getElementById("profile-photo");
+
+  /* Ensure cached profile photo always hides the placeholder */
+  if (profilePhoto && profilePhoto.complete && profilePhoto.naturalWidth > 0) {
+    profilePhoto.classList.add("is-loaded");
+    profilePhoto.parentElement.classList.add("has-photo");
+  }
 
   /* ------------------------------------------
      1. Theme toggle (remembers user choice)
